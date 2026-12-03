@@ -29,6 +29,12 @@ npm run dev
 The Vite development server proxies `/api` requests to Express on port 3001.
 Check backend status at `http://127.0.0.1:3001/api/health`.
 
-In the chat header, use **Instructions** to choose between the built-in system
-prompt and `src/knowledge-base.txt`. The selected text is sent as Gemini's
-system instruction; the configured PDF remains attached as reference material.
+In **Settings**, choose between the built-in system prompt and
+`src/knowledge-base.txt`, and enable or disable PDF referencing. When enabled,
+the PDF is indexed on the first chat request and relevant passages are searched
+instead of re-uploading the whole PDF on every turn. When disabled, the backend
+does not index or search the PDF, so the bot works as a normal chatbot. The
+index is kept in the Gemini project until manually deleted. Restart the backend
+after changing the PDF so it can detect and index the new version. Chat history
+is saved in this browser, and Settings also includes a persistent dark-mode
+toggle.
